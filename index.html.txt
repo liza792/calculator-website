@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jihad Faiz</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url('https://img.freepik.com/vecteurs-premium/illustration-ne-flou-fond-rose-pour-conception-decoration-bac-degrade-violet-rose-clair_115594-3392.jpg');
+      background-size: cover;
+      background-position: center;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background-color: blueviolet;
+      color: white;
+      padding: 10px;
+    }
+
+    header h2 {
+      font-family: 'Comic Sans MS', cursive;
+    }
+
+    .me {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .papa {
+      display: inline-block;
+      position: relative;
+      margin-right: 10px;
+    }
+
+    .ip {
+      text-decoration: none;
+      color: white;
+      font-size: 20px;
+      border: 3px solid black;
+      padding: 10px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .ip:hover {
+      background-color: blue;
+    }
+
+    #kmon {
+      display: none;
+      position: absolute;
+      background-color: beige;
+      color: black;
+      border: 2px solid black;
+      padding: 5px;
+      width: 200px;
+    }
+
+    .papa:hover #kmon {
+      display: block;
+    }
+
+    .you {
+      display: none;
+      position: absolute;
+      background-color: beige;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .papa:hover .you {
+      display: block;
+    }
+
+    .mama {
+      padding: 5px;
+      border-bottom: 1px solid black;
+    }
+
+    .mama:hover {
+      background-color: pink;
+    }
+
+    section {
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    article h1 {
+      font-family: 'Comic Sans MS', cursive;
+    }
+
+    .button {
+      width: 45px;
+      height: 45px;
+      background-color: blueviolet;
+      color: white;
+      border-radius: 10px;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      margin: 3px;
+    }
+
+    input[type="text"] {
+      height: 50px;
+      width: 220px;
+      font-size: 20px;
+      border-radius: 10px;
+      border: 3px solid blueviolet;
+      margin-bottom: 10px;
+      text-align: right;
+      padding-right: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>"Enjoy your calculations!"</h2>
+  <ul class="me">
+    <li class="papa">
+      <a href="#" class="ip">About Us</a>
+      <div id="kmon">
+        Jihad a créé cette calculatrice pour aider les enfants.  
+        Elle est étudiante en informatique appliquée.
+      </div>
+    </li>
+
+    <li class="papa">
+      <a href="#" class="ip">Services</a>
+      <ul class="you">
+        <li class="mama"><a href="https://learnenglishkids.britishcouncil.org/" target="_blank">Apprendre anglais</a></li>
+        <li class="mama"><a href="https://enseigner.tv5monde.com/" target="_blank">Apprendre français</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+
+<section>
+  <article>
+    <h1>Ma Calculatrice</h1>
+
+    <form name="calc">
+      <input type="text" name="screen" placeholder="0" readonly><br>
+
+      <div>
+        <button type="button" class="button" onclick="add('1')">1</button>
+        <button type="button" class="button" onclick="add('2')">2</button>
+        <button type="button" class="button" onclick="add('3')">3</button>
+        <button type="button" class="button" onclick="add('+')">+</button>
+      </div>
+
+      <div>
+        <button type="button" class="button" onclick="add('4')">4</button>
+        <button type="button" class="button" onclick="add('5')">5</button>
+        <button type="button" class="button" onclick="add('6')">6</button>
+        <button type="button" class="button" onclick="add('-')">−</button>
+      </div>
+
+      <div>
+        <button type="button" class="button" onclick="add('7')">7</button>
+        <button type="button" class="button" onclick="add('8')">8</button>
+        <button type="button" class="button" onclick="add('9')">9</button>
+        <button type="button" class="button" onclick="add('*')">×</button>
+      </div>
+
+      <div>
+        <button type="button" class="button" onclick="add('0')">0</button>
+        <button type="button" class="button" onclick="add('.')">.</button>
+        <button type="button" class="button" onclick="add('/')">÷</button>
+        <button type="button" class="button" onclick="clearScreen()">C</button>
+      </div>
+
+      <div>
+        <button type="button" class="button" onclick="calculate()">=</button>
+      </div>
+    </form>
+  </article>
+</section>
+
+<script>
+  function add(value) {
+    document.calc.screen.value += value;
+  }
+
+  function clearScreen() {
+    document.calc.screen.value = "";
+  }
+
+  function calculate() {
+    try {
+      document.calc.screen.value =
+        Function("return " + document.calc.screen.value)();
+    } catch {
+      document.calc.screen.value = "Error";
+    }
+  }
+</script>
+
+</body>
+</html>
